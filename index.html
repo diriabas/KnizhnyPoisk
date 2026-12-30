@@ -276,13 +276,9 @@ if(event.key==="Escape")$("backdrop").classList.remove("show");
 
 // Первый экран уже отображён. Уведомляем Gem Space.
 try{
-const bridge=window.GemSpaceBridge?.bridge;
-if(bridge?.app?.ready)bridge.app.ready();
+if(window.GemSpaceBridge?.bridge?.app?.ready){
+window.GemSpaceBridge.bridge.app.ready();
+}
 }catch(error){
 console.warn("Gem Space Bridge:",error);
 }
-
-})();
-</script>
-</body>
-</html>
