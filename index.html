@@ -275,10 +275,15 @@ if(event.key==="Escape")$("backdrop").classList.remove("show");
 });
 
 // Первый экран уже отображён. Уведомляем Gem Space.
+(async()=>{
 try{
 if(window.GemSpaceBridge?.bridge?.app?.ready){
-window.GemSpaceBridge.bridge.app.ready();
+await window.GemSpaceBridge.bridge.app.ready();
+console.log("Gem Space: приложение готово");
+}else{
+console.error("Gem Space Bridge SDK не загружен");
 }
 }catch(error){
-console.warn("Gem Space Bridge:",error);
+console.error("Ошибка Gem Space Bridge:",error);
 }
+})();
