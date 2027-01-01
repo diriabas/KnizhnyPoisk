@@ -163,6 +163,7 @@ $("results").innerHTML=shown.map((b,i)=>{
 const image=validUrl(b.image);
 const read=validUrl(b.readUrl);
 const download=validUrl(b.downloadUrl);
+const saved=isFavorite(b);
 return `<article class="book">
 ${image?`<img class="cover" src="${safe(image)}" alt="Обложка" loading="lazy">`:'<div class="cover placeholder">📖</div>'}
 <div>
@@ -173,6 +174,7 @@ ${image?`<img class="cover" src="${safe(image)}" alt="Обложка" loading="l
 ${read?`<a class="read" href="${safe(read)}" target="_blank" rel="noopener noreferrer">Читать</a>`:""}
 ${download?`<a class="download" href="${safe(download)}" target="_blank" rel="noopener noreferrer">Скачать</a>`:""}
 <button class="details" data-index="${i}" type="button">Подробнее</button>
+<button class="save ${saved?"saved":""}" data-save="${i}" type="button">${saved?"В избранном":"В избранное"}</button>
 </div>
 <div class="source">${safe(b.source||"Открытый каталог")}</div>
 </div>
@@ -187,10 +189,25 @@ $("modalAuthor").textContent=b.authors||"";
 $("modalDesc").textContent=b.description||"Описание отсутствует.";
 const read=validUrl(b.readUrl);
 const download=validUrl(b.downloadUrl);
+currentBook=b;
+$("bookmarkText").value=library.bookmarks[bookId(b)]||"";
+$("bookmarkStatus").textContent="Закладки сохраняются на этом устройстве.";
+$("bookmarkForm").hidden=false;
 $("modalActions").innerHTML=
 (read?`<a class="read" href="${safe(read)}" target="_blank" rel="noopener noreferrer">Читать</a>`:"")+
 (download?`<a class="download" href="${safe(download)}" target="_blank" rel="noopener noreferrer">Скачать</a>`:"");
 $("backdrop").classList.add("show");
+});
+});
+document.querySelectorAll("[data-save]").forEach(button=>{
+button.addEventListener("click",()=>{
+const b=(currentTab==="favorites"?library.favorites.map(x=>x.book):books)[Number(button.dataset.save)];
+if(!b)return;
+const id=bookId(b);
+if(isFavorite(b))library.favorites=library.favorites.filter(x=>x.id!==id);
+else library.favorites.push({id,book:b});
+persistLibrary();
+render(books);
 });
 });
 }
