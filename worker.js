@@ -1,4 +1,4 @@
-const VERSION = "4.9.0";
+const VERSION = "4.9.1";
 const OL = "https://openlibrary.org";
 const UA = { "User-Agent": "KnizhnyPoisk/4.8 (https://diriabas.github.io/KnizhnyPoisk/)", "Accept": "application/json" };
 const KNOWN_AUTHORS = { "пушкин": "OL47908A", "александр пушкин": "OL47908A", "александр сергеевич пушкин": "OL47908A", "а. с. пушкин": "OL47908A" };
@@ -169,7 +169,7 @@ async function authorSearch(name, deadline, errors) {
         year: yearOf(ed.publish_date) || String(w.first_publish_date || "").slice(0, 4),
         description: descText(ed.description) || descText(w.description),
         image: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-M.jpg` : "",
-        readUrl: oc ? `https://archive.org/details/${oc}?view=theater` : "",
+        readUrl: oc ? `https://archive.org/details/${oc}?view=theater` : `https://openlibrary.org${w.key}`,
         downloadUrl: oc ? `https://archive.org/download/${oc}` : "",
         source: "Open Library"
       };
@@ -196,7 +196,7 @@ async function titleSearchOL(q, signal) {
         year: x.first_publish_year ? String(x.first_publish_year) : "",
         description: "",
         image: x.cover_i ? `https://covers.openlibrary.org/b/id/${x.cover_i}-M.jpg` : "",
-        readUrl: ia ? `https://archive.org/details/${ia}?view=theater` : "",
+        readUrl: ia ? `https://archive.org/details/${ia}?view=theater` : (x.key ? `https://openlibrary.org${x.key}` : ""),
         downloadUrl: ia ? `https://archive.org/download/${ia}` : "",
         source: "Open Library"
       };
