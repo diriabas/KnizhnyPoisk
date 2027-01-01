@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,78 +6,69 @@
 <meta name="theme-color" content="#f5f2ec">
 <title>Книжный Поиск</title>
 <style>
-:root{
---bg:#f5f2ec;--panel:#fffdf9;--ink:#292721;
---muted:#77736b;--line:#e7e1d8;--accent:#9a573d;
---soft:#f3e5dc;--green:#47765d;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)
-}
+:root{--bg:#f5f2ec;--panel:#fffdf9;--ink:#292721;--muted:#77736b;--line:#e7e1d8;--accent:#9a573d;--soft:#f3e5dc;--green:#47765d;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-html{min-height:100%;background:var(--bg)}\nbody{margin:0;min-height:100vh;min-height:100dvh;padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}\nbutton:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button,input{font:inherit}
+html,body{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;min-height:100dvh;padding:var(--safe-top) 0 var(--safe-bottom);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,input,textarea{font:inherit}
 button{cursor:pointer;touch-action:manipulation}
 a{color:var(--accent)}
-.app{width:100%;max-width:760px;min-height:calc(100vh - var(--safe-top) - var(--safe-bottom));min-height:calc(100dvh - var(--safe-top) - var(--safe-bottom));margin:auto;padding:12px 15px 22px}
-header{display:flex;align-items:center;gap:12px;padding:8px 2px 16px;min-height:64px}
-.logo{width:45px;height:45px;display:grid;place-items:center;background:var(--accent);color:white;border-radius:14px;font-size:25px}
-h1{font-size:23px;margin:0}
-.subtitle{font-size:12px;color:var(--muted);margin-top:4px}
+.app{width:100%;max-width:760px;min-height:calc(100dvh - var(--safe-top) - var(--safe-bottom));margin:auto;padding:10px 15px 20px}
+header{display:flex;align-items:center;gap:12px;padding:7px 2px 14px;min-height:60px}
+.logo{width:43px;height:43px;display:grid;place-items:center;background:var(--accent);color:white;border-radius:14px;font-size:25px}
+h1{font-size:22px;margin:0}.subtitle{font-size:12px;color:var(--muted);margin-top:4px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px}
 .search{display:flex;gap:8px}
-input{flex:1;min-width:0;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;outline:none}
-input:focus{border-color:var(--accent)}
+input,textarea{min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}
+.search input{flex:1}
+input:focus,textarea:focus{border-color:var(--accent);outline:none}
 .primary{border:0;border-radius:12px;padding:0 17px;background:var(--accent);color:white;font-weight:650}
 .primary:disabled{opacity:.5}
 .filters{display:flex;gap:7px;overflow-x:auto;padding-top:12px}
 .chip{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:white;color:var(--muted);font-size:12px}
-.chip.active{background:var(--soft);border-color:#e4c9ba;color:var(--accent)}
+.chip.active,.tab.active{background:var(--soft);border-color:#e4c9ba;color:var(--accent)}
+.tabs{display:flex;gap:7px;margin-top:12px}
+.tab{flex:1;border:1px solid var(--line);border-radius:11px;background:white;color:var(--muted);padding:10px 8px;font-size:12px;font-weight:650}
 .notice{margin:13px 0;background:#eee8dd;color:#665b4c;border-radius:12px;padding:11px;font-size:11px;line-height:1.5}
 .heading{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}
-.heading h2{font-size:17px;margin:0}
-.count{font-size:12px;color:var(--muted)}
-.tabs{display:flex;gap:7px;margin:12px 0 0}\n.tab{flex:1;border:1px solid var(--line);border-radius:11px;background:white;color:var(--muted);padding:10px 8px;font-size:12px;font-weight:650}\n.tab.active{background:var(--soft);border-color:#e4c9ba;color:var(--accent)}\n.results{display:grid;gap:10px}
-.book{display:grid;grid-template-columns:76px 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:11px}
-.cover{width:76px;height:108px;object-fit:cover;background:#e9e1d7;border-radius:7px}\n.cover.placeholder{border:1px solid var(--line)}
+.heading h2{font-size:17px;margin:0}.count{font-size:12px;color:var(--muted)}
+.results{display:grid;gap:10px}
+.book{display:grid;grid-template-columns:76px 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:11px;min-width:0}
+.cover{width:76px;height:108px;object-fit:cover;background:#e9e1d7;border-radius:7px}
 .placeholder{display:grid;place-items:center;font-size:27px;color:#927966}
 .book h3{font-size:14px;line-height:1.35;margin:1px 0 5px}
 .author{font-size:11px;color:var(--muted);margin:0 0 7px}
-.desc{font-size:11px;line-height:1.45;color:#625e57;margin:0 0 8px}
+.desc{font-size:11px;line-height:1.45;color:#625e57;margin:0 0 8px;overflow-wrap:anywhere}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
-.actions a,.details{font-size:11px;text-decoration:none;padding:8px 10px;border-radius:9px;font-weight:650;border:1px solid var(--line)}
+.actions a,.actions button{font-size:11px;text-decoration:none;padding:8px 10px;border-radius:9px;font-weight:650;border:1px solid var(--line)}
 .read{background:var(--green);color:white;border-color:var(--green)!important}
-.download,.details,.save,.bookmark{background:white;color:var(--accent)}\n.save.saved{background:var(--soft);border-color:#e4c9ba}\n.bookmark-form{display:grid;gap:8px;margin-top:12px}\n.bookmark-form input{width:100%;font-size:13px}\n.reader-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px}
+.download,.details,.save,.bookmark{background:white;color:var(--accent)}
+.save.saved{background:var(--soft);border-color:#e4c9ba}
 .source{font-size:10px;color:var(--muted);margin-top:7px}
 .empty{padding:27px 15px;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:15px;color:var(--muted);font-size:13px;line-height:1.5}
 .symbol{font-size:29px;margin-bottom:8px}
-.status{text-align:center;color:var(--muted);font-size:12px;padding:12px 3px;line-height:1.5}
+.status{text-align:center;color:var(--muted);font-size:12px;padding:12px 3px;line-height:1.5;overflow-wrap:anywhere}
 footer{text-align:center;color:var(--muted);font-size:10px;line-height:1.7;padding:20px 5px}
-.backdrop{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end;justify-content:center;padding:12px;z-index:5}
+.backdrop{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end;justify-content:center;padding:calc(var(--safe-top) + 10px) 12px calc(var(--safe-bottom) + 10px);z-index:5}
 .backdrop.show{display:flex}
-.modal{background:var(--panel);border-radius:20px;padding:19px;width:min(100%,580px);max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);overflow:auto;overscroll-behavior:contain}
+.modal{background:var(--panel);border-radius:20px;padding:19px;width:min(100%,580px);max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px);overflow:auto;overscroll-behavior:contain}
 .modalhead{display:flex;justify-content:space-between;gap:10px}
 .modal h2{font-size:18px;margin:0}
-.close{border:0;border-radius:50%;width:35px;height:35px;background:var(--soft);color:var(--accent);font-size:20px}
-@media(min-width:620px){
-.results{grid-template-columns:1fr 1fr}
-.book{grid-template-columns:65px 1fr}
-.cover{width:65px;height:96px}
-}
+.close{flex:none;border:0;border-radius:50%;width:35px;height:35px;background:var(--soft);color:var(--accent);font-size:20px}
+.bookmark-form{display:grid;gap:8px;margin-top:14px}
+.bookmark-form label{font-size:12px;color:var(--muted)}
+.bookmark-form input{width:100%;font-size:13px}
+.bookmark-form button{justify-self:start}
+.reader-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}
+@media(min-width:620px){.results{grid-template-columns:1fr 1fr}.book{grid-template-columns:65px 1fr}.cover{width:65px;height:96px}}
 </style>
 </head>
 <body>
 <main class="app">
-<header>
-<div class="logo">⌕</div>
-<div>
-<h1>Книжный Поиск</h1>
-<div class="subtitle">Русскоязычные книги и открытые библиотеки</div>
-</div>
-</header>
-
+<header><div class="logo">⌕</div><div><h1>Книжный Поиск</h1><div class="subtitle">Русскоязычные книги и открытые библиотеки</div></div></header>
 <section class="panel">
-<form class="search" id="searchForm">
-<input id="query" type="search" placeholder="Название книги или автор…" autocomplete="off">
-<button class="primary" id="searchButton">Найти</button>
-</form>
+<form class="search" id="searchForm"><input id="query" type="search" placeholder="Название книги или автор…" autocomplete="off" aria-label="Название книги или автор"><button class="primary" id="searchButton" type="submit">Найти</button></form>
 <div class="filters">
 <button class="chip active" data-query="русская классическая литература" type="button">Классика</button>
 <button class="chip" data-query="русская фантастика" type="button">Фантастика</button>
@@ -92,226 +82,100 @@ footer{text-align:center;color:var(--muted);font-size:10px;line-height:1.7;paddi
 <button class="tab" id="favoritesTab" type="button" role="tab" aria-selected="false">Избранное <span id="favoriteCount">0</span></button>
 </div>
 </section>
-
-<div class="notice">
-Поиск русскоязычных книг в открытых каталогах. Доступность чтения и скачивания зависит от условий библиотеки и авторских прав.
-</div>
-
-<div class="heading">
-<h2 id="resultsTitle">Популярные книги</h2>
-<span class="count" id="count"></span>
-</div>
-
-<section class="results" id="results" aria-live="polite">
-<div class="empty"><div class="symbol">📚</div>Введите название книги или автора, чтобы начать поиск.</div>
-</section>
-<div class="status" id="status"></div>
-
-<footer>
-Книжный Поиск · Open Library · Викитека<br>
-<a href="https://feb-web.ru/" target="_blank" rel="noopener noreferrer">Фундаментальная электронная библиотека (ФЭБ)</a><br>
-Приложение не хранит и не распространяет книжные файлы.
-</footer>
+<div class="notice">Поиск русскоязычных книг в открытых каталогах. Доступность чтения и скачивания зависит от условий библиотеки и авторских прав.</div>
+<div class="heading"><h2 id="resultsTitle">Популярные книги</h2><span class="count" id="count"></span></div>
+<section class="results" id="results" aria-live="polite"><div class="empty"><div class="symbol">📚</div>Введите название книги или автора, чтобы начать поиск.</div></section>
+<div class="status" id="status" role="status"></div>
+<footer>Книжный Поиск · Open Library · Викитека<br><a href="https://feb-web.ru/" target="_blank" rel="noopener noreferrer">Фундаментальная электронная библиотека (ФЭБ)</a><br>Приложение не хранит и не распространяет книжные файлы.</footer>
 </main>
-
-<div class="backdrop" id="backdrop" role="dialog" aria-modal="true">
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <div class="modal">
-<div class="modalhead">
-<div><h2 id="modalTitle"></h2><p class="author" id="modalAuthor"></p></div>
-<button class="close" id="close">×</button>
-</div>
+<div class="modalhead"><div><h2 id="modalTitle"></h2><p class="author" id="modalAuthor"></p></div><button class="close" id="close" type="button" aria-label="Закрыть">×</button></div>
 <p class="desc" id="modalDesc"></p>
 <div class="actions" id="modalActions"></div>
+<div class="bookmark-form" id="bookmarkForm" hidden>
+<label for="bookmarkText">Закладка — страница, глава или заметка</label>
+<input id="bookmarkText" type="text" maxlength="160" placeholder="Например: глава 5, страница 42">
+<button class="bookmark" id="saveBookmark" type="button">Сохранить закладку</button>
+<div class="reader-note" id="bookmarkStatus">Закладки хранятся на этом устройстве.</div>
 </div>
 </div>
-
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@gemspace/gem-bridge-sdk/index.global.js"></script>
 <script>
 (() => {
 "use strict";
-
 const API="https://knizhny-poisk-api.diriabas.workers.dev";
-const TIMEOUT=9000;
+const TIMEOUT=10000;
 const $=id=>document.getElementById(id);
-let busy=false;
-let books=[];
-
-function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-function validUrl(value){
-try{
-const u=new URL(value);
-return ["https:","http:"].includes(u.protocol)?u.href:"";
-}catch(e){return "";}
-}
-
+let busy=false,books=[],currentTab="search",currentBook=null;
+const STORAGE_KEY="knizhny-poisk-library-v1";
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function validUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
+function bookId(book){return [book.title,book.authors||"",book.source||""].join("|").toLocaleLowerCase("ru");}
+function loadLibrary(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");return{favorites:Array.isArray(data.favorites)?data.favorites:[],bookmarks:data.bookmarks&&typeof data.bookmarks==="object"?data.bookmarks:{}};}catch{return{favorites:[],bookmarks:{}};}}
+let library=loadLibrary();
+function persistLibrary(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(library));}catch{$("status").textContent="Не удалось сохранить библиотеку: хранилище браузера недоступно.";}}
+function isFavorite(book){return library.favorites.some(x=>x.id===bookId(book));}
+function updateLibraryUI(){$("favoriteCount").textContent=String(library.favorites.length);}
+function link(url,label,cls){return url?'<a class="'+cls+'" href="'+safe(url)+'" target="_self" rel="noopener">'+label+'</a>':"";}
 function render(items){
-books=items||[];
-$("count").textContent=books.length+" книг";
+books=Array.isArray(items)?items:[];
 const shown=currentTab==="favorites"?library.favorites.map(x=>x.book):books;
-
-if(!shown.length){
-$("results").innerHTML='<div class="empty"><div class="symbol">📚</div>'+(currentTab==="favorites"?'В избранном пока нет книг. Добавляйте их из результатов поиска.':'Книги не найдены. Попробуйте изменить запрос.')+'</div>';
-return;
-}
-
+$("count").textContent=currentTab==="favorites"?shown.length+" книг":books.length+" книг";
+if(!shown.length){$("results").innerHTML='<div class="empty"><div class="symbol">📚</div>'+(currentTab==="favorites"?"В избранном пока нет книг. Добавляйте их из результатов поиска.":"Книги не найдены. Попробуйте изменить запрос.")+"</div>";return;}
 $("results").innerHTML=shown.map((b,i)=>{
-const image=validUrl(b.image);
-const read=validUrl(b.readUrl);
-const download=validUrl(b.downloadUrl);
-const saved=isFavorite(b);
-return `<article class="book">
-${image?`<img class="cover" src="${safe(image)}" alt="Обложка" loading="lazy">`:'<div class="cover placeholder">📖</div>'}
-<div>
-<h3>${safe(b.title)}</h3>
-<p class="author">${safe(b.authors||"Автор не указан")}${b.year?" · "+safe(b.year):""}</p>
-<p class="desc">${safe(b.description||"Описание отсутствует.")}</p>
-<div class="actions">
-${read?`<a class="read" href="${safe(read)}" target="_blank" rel="noopener noreferrer">Читать</a>`:""}
-${download?`<a class="download" href="${safe(download)}" target="_blank" rel="noopener noreferrer">Скачать</a>`:""}
-<button class="details" data-index="${i}" type="button">Подробнее</button>
-<button class="save ${saved?"saved":""}" data-save="${i}" type="button">${saved?"В избранном":"В избранное"}</button>
-</div>
-<div class="source">${safe(b.source||"Открытый каталог")}</div>
-</div>
-</article>`;
+const image=validUrl(b.image),read=validUrl(b.readUrl),download=validUrl(b.downloadUrl),saved=isFavorite(b);
+return '<article class="book">'+(image?'<img class="cover" src="'+safe(image)+'" alt="Обложка книги" loading="lazy" referrerpolicy="no-referrer">':'<div class="cover placeholder" aria-label="Обложка отсутствует">📖</div>')+
+'<div><h3>'+safe(b.title||"Без названия")+'</h3><p class="author">'+safe(b.authors||"Автор не указан")+(b.year?" · "+safe(b.year):"")+'</p><p class="desc">'+safe(b.description||"Описание отсутствует.")+'</p><div class="actions">'+link(read,"Читать","read")+link(download,"Скачать","download")+'<button class="details" data-index="'+i+'" type="button">Подробнее</button><button class="save '+(saved?"saved":"")+'" data-save="'+i+'" type="button">'+(saved?"В избранном":"В избранное")+'</button></div><div class="source">'+safe(b.source||"Открытый каталог")+'</div></div></article>';
 }).join("");
-
-document.querySelectorAll("[data-index]").forEach(button=>{
-button.addEventListener("click",()=>{
-const b=(currentTab==="favorites"?library.favorites.map(x=>x.book):books)[Number(button.dataset.index)];
-$("modalTitle").textContent=b.title||"";
-$("modalAuthor").textContent=b.authors||"";
-$("modalDesc").textContent=b.description||"Описание отсутствует.";
-const read=validUrl(b.readUrl);
-const download=validUrl(b.downloadUrl);
-currentBook=b;
-$("bookmarkText").value=library.bookmarks[bookId(b)]||"";
+$("results").querySelectorAll("[data-index]").forEach(button=>button.addEventListener("click",()=>openDetails(shown[Number(button.dataset.index)])));
+$("results").querySelectorAll("[data-save]").forEach(button=>button.addEventListener("click",()=>toggleFavorite(shown[Number(button.dataset.save)])));
+}
+function toggleFavorite(book){if(!book)return;const id=bookId(book);if(isFavorite(book))library.favorites=library.favorites.filter(x=>x.id!==id);else library.favorites.push({id,book});persistLibrary();updateLibraryUI();render(books);}
+function openDetails(book){
+currentBook=book;
+$("modalTitle").textContent=book.title||"Без названия";
+$("modalAuthor").textContent=book.authors||"Автор не указан";
+$("modalDesc").textContent=book.description||"Описание отсутствует.";
+$("modalActions").innerHTML=link(validUrl(book.readUrl),"Читать","read")+link(validUrl(book.downloadUrl),"Скачать","download");
+$("bookmarkText").value=library.bookmarks[bookId(book)]||"";
 $("bookmarkStatus").textContent="Закладки сохраняются на этом устройстве.";
 $("bookmarkForm").hidden=false;
-$("modalActions").innerHTML=
-(read?`<a class="read" href="${safe(read)}" target="_blank" rel="noopener noreferrer">Читать</a>`:"")+
-(download?`<a class="download" href="${safe(download)}" target="_blank" rel="noopener noreferrer">Скачать</a>`:"");
 $("backdrop").classList.add("show");
-});
-});
-document.querySelectorAll("[data-save]").forEach(button=>{
-button.addEventListener("click",()=>{
-const b=(currentTab==="favorites"?library.favorites.map(x=>x.book):books)[Number(button.dataset.save)];
-if(!b)return;
-const id=bookId(b);
-if(isFavorite(b))library.favorites=library.favorites.filter(x=>x.id!==id);
-else library.favorites.push({id,book:b});
-persistLibrary();
-render(books);
-});
-});
+$("close").focus();
 }
-
 async function search(raw){
 const query=String(raw||"").trim().replace(/\s+/g," ");
 if(query.length<2){$("status").textContent="Введите минимум два символа.";return;}
 if(busy)return;
-
-busy=true;
-$("searchButton").disabled=true;
-$("resultsTitle").textContent="Результаты: "+query;
-$("count").textContent="";
-$("status").textContent="Ищем русскоязычные книги…";
+busy=true;$("searchButton").disabled=true;$("resultsTitle").textContent="Результаты: "+query;$("count").textContent="";$("status").textContent="Ищем русскоязычные книги…";
 $("results").innerHTML='<div class="empty"><div class="symbol">⏳</div>Обращаемся к книжным каталогам…</div>';
-
-const controller=new AbortController();
-const timer=setTimeout(()=>controller.abort(),TIMEOUT);
-
+const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),TIMEOUT);
 try{
-const response=await fetch(API+"/api/search?q="+encodeURIComponent(query),{
-headers:{"Accept":"application/json"},
-signal:controller.signal
-});
-const data=await response.json();
-if(!response.ok)throw new Error(data.error||"Ошибка сервера");
-if(!Array.isArray(data.books))throw new Error("Некорректный ответ сервера");
-
-currentTab="search";\n$("searchTab").classList.add("active");$("favoritesTab").classList.remove("active");\nrender(data.books);
-
-if(data.errors&&data.errors.length){
-$("status").textContent="Часть каталогов недоступна: "+data.errors.join(", ")+".";
-}else{
-$("status").textContent=data.books.length
-?"Найдено книг: "+data.books.length+". Проверьте условия доступа у источника."
-:"По этому запросу ничего не найдено.";
-}
+const response=await fetch(API+"/api/search?q="+encodeURIComponent(query),{headers:{Accept:"application/json"},signal:controller.signal});
+let data;try{data=await response.json();}catch{throw new Error("Сервер вернул некорректный ответ.");}
+if(!response.ok)throw new Error(data.error||"Ошибка сервера "+response.status);
+if(!Array.isArray(data.books))throw new Error("Некорректный ответ сервера.");
+currentTab="search";$("searchTab").classList.add("active");$("favoritesTab").classList.remove("active");$("searchTab").setAttribute("aria-selected","true");$("favoritesTab").setAttribute("aria-selected","false");
+render(data.books);
+$("status").textContent=data.errors&&data.errors.length?"Часть каталогов недоступна: "+data.errors.join(", ")+".":data.books.length?"Найдено книг: "+data.books.length+". Проверьте условия доступа у источника.":"По этому запросу ничего не найдено.";
 }catch(error){
-$("results").innerHTML='<div class="empty"><div class="symbol">⚠️</div>Не удалось выполнить поиск. Попробуйте ещё раз.</div>';
-$("count").textContent="";
-$("status").textContent=error.name==="AbortError"
-?"Превышено время ожидания. Повторите поиск."
-:(error.message||"Ошибка соединения.");
-}finally{
-clearTimeout(timer);
-busy=false;
-$("searchButton").disabled=false;
+$("results").innerHTML='<div class="empty"><div class="symbol">⚠️</div>Не удалось выполнить поиск. Попробуйте ещё раз.</div>';$("count").textContent="";
+$("status").textContent=error.name==="AbortError"?"Превышено время ожидания. Повторите поиск.":(error.message||"Ошибка соединения.");
+}finally{clearTimeout(timer);busy=false;$("searchButton").disabled=false;}
 }
-}
-
-$("searchForm").addEventListener("submit",event=>{
-event.preventDefault();
-document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
-search($("query").value);
-});
-
-document.querySelectorAll(".chip").forEach(chip=>{
-chip.addEventListener("click",()=>{
-document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
-chip.classList.add("active");
-$("query").value=chip.dataset.query;
-search(chip.dataset.query);
-});
-});
-
-$("saveBookmark").addEventListener("click",()=>{
-if(!currentBook)return;
-const value=$("bookmarkText").value.trim();
-const id=bookId(currentBook);
-if(value)library.bookmarks[id]=value;else delete library.bookmarks[id];
-persistLibrary();
-$("bookmarkStatus").textContent=value?"Закладка сохранена.":"Закладка удалена.";
-});
-$("searchTab").addEventListener("click",()=>{
-currentTab="search";$("searchTab").classList.add("active");$("favoritesTab").classList.remove("active");
-$("searchTab").setAttribute("aria-selected","true");$("favoritesTab").setAttribute("aria-selected","false");
-$("resultsTitle").textContent="Результаты поиска";render(books);
-});
-$("favoritesTab").addEventListener("click",()=>{
-currentTab="favorites";$("favoritesTab").classList.add("active");$("searchTab").classList.remove("active");
-$("favoritesTab").setAttribute("aria-selected","true");$("searchTab").setAttribute("aria-selected","false");
-$("resultsTitle").textContent="Избранное";render(books);
-});
+$("searchForm").addEventListener("submit",event=>{event.preventDefault();document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));search($("query").value);});
+document.querySelectorAll(".chip").forEach(chip=>chip.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));chip.classList.add("active");$("query").value=chip.dataset.query;search(chip.dataset.query);}));
+$("searchTab").addEventListener("click",()=>{currentTab="search";$("searchTab").classList.add("active");$("favoritesTab").classList.remove("active");$("searchTab").setAttribute("aria-selected","true");$("favoritesTab").setAttribute("aria-selected","false");$("resultsTitle").textContent="Результаты поиска";render(books);});
+$("favoritesTab").addEventListener("click",()=>{currentTab="favorites";$("favoritesTab").classList.add("active");$("searchTab").classList.remove("active");$("favoritesTab").setAttribute("aria-selected","true");$("searchTab").setAttribute("aria-selected","false");$("resultsTitle").textContent="Избранное";render(books);});
+$("saveBookmark").addEventListener("click",()=>{if(!currentBook)return;const id=bookId(currentBook),value=$("bookmarkText").value.trim();if(value)library.bookmarks[id]=value;else delete library.bookmarks[id];persistLibrary();$("bookmarkStatus").textContent=value?"Закладка сохранена.":"Закладка удалена.";});
+function closeModal(){$("backdrop").classList.remove("show");currentBook=null;}
+$("close").addEventListener("click",closeModal);
+$("backdrop").addEventListener("click",event=>{if(event.target===$("backdrop"))closeModal();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal();});
 updateLibraryUI();
-$("close").addEventListener("click",()=>$("backdrop").classList.remove("show"));
-$("backdrop").addEventListener("click",event=>{
-if(event.target===$("backdrop"))$("backdrop").classList.remove("show");
-});
-document.addEventListener("keydown",event=>{
-if(event.key==="Escape")$("backdrop").classList.remove("show");
-});
-
-(async()=>{
-try{
-if(window.GemSpaceBridge?.bridge?.app?.ready){
-await window.GemSpaceBridge.bridge.app.ready();
-console.log("Gem Space: приложение готово");
-}else{
-console.error("Gem Space Bridge SDK не загружен");
-}
-}catch(error){
-console.error("Ошибка Gem Space Bridge:",error);
-}
-})();
+(async()=>{try{const bridge=window.GemSpaceBridge?.bridge;if(bridge?.app?.ready)await bridge.app.ready();else console.warn("Gem Space Bridge SDK не обнаружен.");}catch(error){console.error("Gem Space Bridge:",error);}})();
 })();
 </script>
 </body>
