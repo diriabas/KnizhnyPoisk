@@ -1,4 +1,4 @@
-const VERSION = "4.8.1";
+const VERSION = "4.9.0";
 const OL = "https://openlibrary.org";
 const UA = { "User-Agent": "KnizhnyPoisk/4.8 (https://diriabas.github.io/KnizhnyPoisk/)", "Accept": "application/json" };
 const KNOWN_AUTHORS = { "пушкин": "OL47908A", "александр пушкин": "OL47908A", "александр сергеевич пушкин": "OL47908A", "а. с. пушкин": "OL47908A" };
@@ -169,7 +169,7 @@ async function authorSearch(name, deadline, errors) {
         year: yearOf(ed.publish_date) || String(w.first_publish_date || "").slice(0, 4),
         description: descText(ed.description) || descText(w.description),
         image: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-M.jpg` : "",
-        readUrl: oc ? `https://archive.org/details/${oc}` : `${OL}${w.key}`,
+        readUrl: oc ? `https://archive.org/details/${oc}?view=theater` : "",
         downloadUrl: oc ? `https://archive.org/download/${oc}` : "",
         source: "Open Library"
       };
@@ -196,7 +196,7 @@ async function titleSearchOL(q, signal) {
         year: x.first_publish_year ? String(x.first_publish_year) : "",
         description: "",
         image: x.cover_i ? `https://covers.openlibrary.org/b/id/${x.cover_i}-M.jpg` : "",
-        readUrl: ia ? `https://archive.org/details/${ia}` : `${OL}${x.key}`,
+        readUrl: ia ? `https://archive.org/details/${ia}?view=theater` : "",
         downloadUrl: ia ? `https://archive.org/download/${ia}` : "",
         source: "Open Library"
       };
@@ -204,16 +204,17 @@ async function titleSearchOL(q, signal) {
 }
 
 async function wikisourceSearch(q, signal) {
-  const u = `https://ru.wikisource.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srnamespace=0&srlimit=15&format=json&origin=*`;
+  const u = `https://ru.wikisource.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrnamespace=0&gsrlimit=15&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=320&exintro=1&explaintext=1&exsentences=2&format=json&origin=*`;
   const d = await getJson(u, signal);
-  return ((d.query && d.query.search) || [])
+  const pages = Object.values((d.query && d.query.pages) || {});
+  return pages
     .filter(x => x.title && !x.title.includes("/") && !BAD_TITLE.test(x.title))
     .map(x => ({
       title: x.title,
       authors: "",
       year: "",
-      description: String(x.snippet || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").trim(),
-      image: "",
+      description: String(x.extract || "").replace(/\s+/g, " ").trim().slice(0, 400),
+      image: x.thumbnail && x.thumbnail.source ? x.thumbnail.source : "",
       readUrl: `https://ru.wikisource.org/wiki/${encodeURIComponent(x.title.replace(/ /g, "_"))}`,
       downloadUrl: "",
       source: "Викитека"
